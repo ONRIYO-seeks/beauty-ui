@@ -3,22 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beauty UI</title>
+  <title>PocketLedger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="navbar">
-    <h2>My Brand</h2>
+    <div class="brand">💸 PocketLedger</div>
+    <span class="tag">Student Budget Tracker</span>
   </header>
 
-  <main class="hero">
-    <h1>Hello, Beauty</h1>
-    <p id="message">Click the button to test that JavaScript works.</p>
-    <button id="testBtn" class="btn">Click me</button>
+  <main class="container">
+
+    <!-- 1. Budget summary -->
+    <section class="card summary">
+      <div class="summary-top">
+        <div>
+          <p class="label">Monthly pocket money</p>
+          <h1 id="budgetTotal">₹5,000</h1>
+        </div>
+        <div class="summary-stats">
+          <div><p class="label">Spent</p><h2 id="spent">₹0</h2></div>
+          <div><p class="label" id="remainingLabel">Remaining</p><h2 id="remaining">₹0</h2></div>
+        </div>
+      </div>
+      <div class="bar big"><div id="budgetBar" class="fill"></div></div>
+      <p id="budgetNote" class="note"></p>
+    </section>
+
+    <!-- 2. Category bars -->
+    <section>
+      <h3 class="section-title">Where it's going</h3>
+      <div id="categories" class="grid"></div>
+    </section>
+
+    <div class="two-col">
+      <!-- 3. Add expense form -->
+      <section class="card">
+        <h3 class="section-title">Add Expense</h3>
+        <form id="expenseForm" novalidate>
+          <label for="title">What did you buy?</label>
+          <input id="title" type="text" placeholder="e.g. Samosa" maxlength="30" />
+
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" type="number" placeholder="e.g. 40" min="1" />
+
+          <label for="category">Category</label>
+          <select id="category"></select>
+
+          <p id="formError" class="error"></p>
+          <button type="submit" class="btn">+ Add Expense</button>
+        </form>
+      </section>
+
+      <!-- 4. Recent expenses + filter -->
+      <section class="card">
+        <h3 class="section-title">Recent Expenses</h3>
+        <div id="filters" class="filters"></div>
+        <p id="listInfo" class="note"></p>
+        <ul id="expenseList" class="list"></ul>
+      </section>
+    </div>
   </main>
 
+  <div id="toast" class="toast"></div>
   <script src="script.js"></script>
 </body>
 </html>
