@@ -3,71 +3,190 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PocketLedger</title>
+  <title>Spendistry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="brand">💸 PocketLedger</div>
-    <span class="tag">Student Budget Tracker</span>
-  </header>
+<div class="app" id="top">
 
-  <main class="container">
+  <!-- Sidebar -->
+  <aside class="side reveal" style="--i:0">
+    <div class="brand"><span class="brand-mark">✸</span><span class="brand-name">SPENDISTRY<br/span></div>
 
-    <!-- 1. Budget summary -->
-    <section class="card summary">
-      <div class="summary-top">
-        <div>
-          <p class="label">Monthly pocket money</p>
-          <h1 id="budgetTotal">₹5,000</h1>
-        </div>
-        <div class="summary-stats">
-          <div><p class="label">Spent</p><h2 id="spent">₹0</h2></div>
-          <div><p class="label" id="remainingLabel">Remaining</p><h2 id="remaining">₹0</h2></div>
+    <div class="profile">
+      <div class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2"/><path d="M3.5 22c0-5 3.8-8.2 8.5-8.2s8.5 3.2 8.5 8.2z"/></svg></div>
+      <div>
+        <p class="eyebrow" id="monthLabel"></p>
+        <p class="hello" id="greeting"></p>
+      </div>
+    </div>
+
+    <div class="mini">
+      <p class="mini-label">Left to spend</p>
+      <p class="mini-num" id="miniLeft">₹0</p>
+    </div>
+
+    <button class="btn btn-blue btn-block" id="openModal" type="button">+ Add Expense</button>
+
+    <div class="tip">
+      <p class="tip-title">SMART TIP</p>
+      <p class="tip-text" id="tipText"></p>
+      <button class="btn btn-light" id="nextTip" type="button">Next tip →</button>
+    </div>
+  </aside>
+
+  <div class="content">
+
+    <!-- Top bar -->
+    <header class="topbar reveal" style="--i:1">
+      <nav class="nav" id="nav" aria-label="Sections">
+        <button class="nav-btn active" type="button" data-target="top">Overview</button>
+        <button class="nav-btn" type="button" data-target="budgetCard">Budget</button>
+        <button class="nav-btn" type="button" data-target="chartCard">Categories</button>
+        <button class="nav-btn" type="button" data-target="txCard">Transactions</button>
+      </nav>
+
+      <label class="search">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Search transactions" autocomplete="off" />
+      </label>
+
+      <div class="bell-wrap">
+        <button class="icon-btn" id="bell" type="button" aria-label="Alerts">🔔<span class="dot" id="bellDot" hidden></span></button>
+        <div class="panel" id="panel" hidden>
+          <p class="panel-title">ALERTS</p>
+          <ul id="alerts"></ul>
         </div>
       </div>
-      <div class="bar big"><div id="budgetBar" class="fill"></div></div>
-      <p id="budgetNote" class="note"></p>
-    </section>
+      <div class="avatar sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.2"/><path d="M3.5 22c0-5 3.8-8.2 8.5-8.2s8.5 3.2 8.5 8.2z"/></svg></div>
+    </header>
 
-    <!-- 2. Category bars -->
-    <section>
-      <h3 class="section-title">Where it's going</h3>
-      <div id="categories" class="grid"></div>
-    </section>
+    <div class="board">
 
-    <div class="two-col">
-      <!-- 3. Add expense form -->
-      <section class="card">
-        <h3 class="section-title">Add Expense</h3>
-        <form id="expenseForm" novalidate>
-          <label for="title">What did you buy?</label>
-          <input id="title" type="text" placeholder="e.g. Samosa" maxlength="30" />
+      <!-- Center column -->
+      <div class="center">
 
+        <section class="card summary reveal" id="budgetCard" style="--i:2">
+          <div class="summary-top">
+            <div>
+              <p class="kicker">Monthly budget</p>
+              <h2 class="big" id="budgetTotal">₹5,000</h2>
+            </div>
+            <span class="pill" id="statusPill">ON TRACK</span>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat"><p class="kicker">Total spent</p><p class="stat-num" id="spent">₹0</p></div>
+            <div class="stat"><p class="kicker" id="remainingLabel">Remaining</p><p class="stat-num" id="remaining">₹0</p></div>
+          </div>
+
+          <div class="bar bar-lg"><div class="fill" id="budgetBar"></div></div>
+          <div class="summary-foot"><span id="budgetNote"></span><span id="budgetPct"></span></div>
+        </section>
+
+        <section class="card reveal" id="chartCard" style="--i:3">
+          <div class="card-head">
+            <h3 class="h-pop">Spending by category</h3>
+            <span class="tag">This month</span>
+          </div>
+          <div class="vbars" id="vbars"></div>
+        </section>
+
+        <section class="card reveal" id="donutCard" style="--i:4">
+          <div class="card-head">
+            <h3 class="h-pop">Expense breakdown</h3>
+          </div>
+          <div class="donut-row">
+            <div class="donut-wrap">
+              <div class="donut" id="donut"></div>
+              <div class="donut-center"><span class="kicker">Total</span><span class="donut-num" id="donutTotal">₹0</span></div>
+            </div>
+            <ul class="legend" id="legend"></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column -->
+      <div class="right">
+
+        <section class="card reveal" id="txCard" style="--i:3">
+          <div class="card-head">
+            <h3 class="h-pop">Recent transactions</h3>
+          </div>
+          <p class="note" id="listInfo"></p>
+          <div class="filters" id="filters"></div>
+
+          <ul class="tx-list" id="txList"></ul>
+
+          <div class="empty" id="empty" hidden>
+            <div class="empty-icon">🫥</div>
+            <p class="empty-title">NO TRANSACTIONS FOUND</p>
+            <p class="note">Nothing matches right now. Try another category or search.</p>
+            <button class="btn btn-blue" type="button" id="emptyAdd">+ Add Expense</button>
+          </div>
+        </section>
+
+        <section class="card reveal" id="limitCard" style="--i:5">
+          <div class="card-head">
+            <h3 class="h-pop">Category limits</h3>
+          </div>
+          <div id="limits" class="limits"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">Built for GDGoC MITAOE × CIPHER · Beauty &amp; Bug · Fictional data only</footer>
+  </div>
+</div>
+
+<!-- Add expense modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 class="h-pop" id="modalTitle">Add Expense</h3>
+      <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+    </div>
+
+    <form id="expenseForm" novalidate>
+      <div class="field">
+        <label for="name">Expense name</label>
+        <input id="name" type="text" placeholder="e.g. Samosa" maxlength="30" autocomplete="off" />
+        <p class="err" id="err-name"></p>
+      </div>
+
+      <div class="row">
+        <div class="field">
           <label for="amount">Amount (₹)</label>
-          <input id="amount" type="number" placeholder="e.g. 40" min="1" />
-
+          <input id="amount" type="number" inputmode="decimal" placeholder="e.g. 40" step="0.01" min="0.01" />
+          <p class="err" id="err-amount"></p>
+        </div>
+        <div class="field">
           <label for="category">Category</label>
           <select id="category"></select>
+          <p class="err" id="err-category"></p>
+        </div>
+      </div>
 
-          <p id="formError" class="error"></p>
-          <button type="submit" class="btn">+ Add Expense</button>
-        </form>
-      </section>
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" />
+        <p class="err" id="err-date"></p>
+      </div>
 
-      <!-- 4. Recent expenses + filter -->
-      <section class="card">
-        <h3 class="section-title">Recent Expenses</h3>
-        <div id="filters" class="filters"></div>
-        <p id="listInfo" class="note"></p>
-        <ul id="expenseList" class="list"></ul>
-      </section>
-    </div>
-  </main>
+      <div class="actions">
+        <button type="button" class="btn btn-light" data-close>Cancel</button>
+        <button type="submit" class="btn btn-blue">Add Expense</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-  <div id="toast" class="toast"></div>
-  <script src="script.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
 </body>
 </html>
